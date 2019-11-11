@@ -121,7 +121,7 @@ int MinStack::getMin()
 	return this->res[this->m_order.back()];
 }
 ```
-执行结果如下：\n
+执行结果如下：  
 ![](https://raw.githubusercontent.com/sybnudt/LWQ.GitHub.io/master/Github%E5%9B%BE%E7%89%87/1573452945(1).jpg)
 
 # 3、实现基础改进方案
@@ -181,7 +181,7 @@ public:
  * int param_4 = obj->getMin();
  */
 ```
-执行结果如图：
+执行结果如图：  
 ![](https://raw.githubusercontent.com/sybnudt/LWQ.GitHub.io/master/Github%E5%9B%BE%E7%89%87/1573452836(1).jpg)
 
 
