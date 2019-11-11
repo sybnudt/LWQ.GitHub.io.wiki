@@ -121,8 +121,9 @@ int MinStack::getMin()
 	return this->res[this->m_order.back()];
 }
 ```
-执行结果如下：
-![](file:///C:/Users/a9838/Desktop/1573452945(1).jpg)
+执行结果如下：\n
+![](https://raw.githubusercontent.com/sybnudt/LWQ.GitHub.io/master/Github%E5%9B%BE%E7%89%87/1573452945(1).jpg)
+
 # 3、实现基础改进方案
 上面使用vector作为实现基础，但执行插入删除操作时，vector实现效率较低，由此可以使用链表改善算法时间
 # 4、算法思路改进方案
@@ -180,8 +181,8 @@ public:
  * int param_4 = obj->getMin();
  */
 ```
-执行结果如下：
-![](file:///C:/Users/a9838/Desktop/1573452836(1).jpg)
+执行结果如图：
+![](https://raw.githubusercontent.com/sybnudt/LWQ.GitHub.io/master/Github%E5%9B%BE%E7%89%87/1573452836(1).jpg)
 
 
 
