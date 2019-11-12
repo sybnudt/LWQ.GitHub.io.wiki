@@ -48,3 +48,26 @@ public:
 ### 错误分析
 * 上面的for语句中判断条件最开始写作`i * 5 <= n`，这样在n接近INT_MAX时`i*5`会发生溢出情况,由此改做`i <= n / 5`.
 * 之前还想用地柜解决问题，即`return res + trailingZeros(n-1) `，但会发生栈溢出`（stack overflow）`错误，这是因为接近INT_MAX时，有将近千万的数据，递归会将其全部存储，系统的堆内存基本不够。由此不适合普通的递归解法。
+# 大神思路学习
+* N!有多少个后缀0，即N!有多少个质因数5。
+* N!有多少个质因数5，即N可以划分成多少组5个数字一组，加上划分成多少组25个数字一组，加上划分多少组成125个数字一组，等等。即Ans = N/5 + N/(5^2) + N/(5^3) + ...
+* Ans = N/5 + N/(5^2) + N/(5^3) + ... = ((N / 5) / 5) / 5 /...
+* 最终算法复杂度为O(logN)，代码如下
+```C++
+class Solution {
+public:
+	int trailingZeroes(int n) {
+		unsigned int nCount = 0;
+		while (n) {
+			nCount += (n / 5);
+			n /= 5;
+		}
+		return nCount;
+	}
+};
+
+```
+作者：ronhou
+链接：https://leetcode-cn.com/problems/factorial-trailing-zeroes/solution/q172-factorial-trailing-zeroes-by-ronhou/
+来源：力扣（LeetCode）
+著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。
