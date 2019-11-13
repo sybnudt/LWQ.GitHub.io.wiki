@@ -5,22 +5,30 @@
 map： map内部实现了一个红黑树，该结构具有自动排序的功能，因此map内部的所有元素都是有序的，红黑树的每一个节点都代表着map的一个元素，因此，对于map进行的查找，删除，添加等一系列的操作都相当于是对红黑树进行这样的操作，故红黑树的效率决定了map的效率。
 ### 常用操作
 * a.查找是否存在
+```C++
 my_Map::iterator my_Itr;
 my_Itr.find(“b”);
 int j = my_Itr->second;
 my_Itr->second = j; (注：键是不能被修改的，但是可以删除)
+```
 * b. 删除
+```C++
 (1) my_Map.erase(my_Itr);（注：迭代期间不能删除）
 (2) my_Map.erase(“c”);
+```
 * c.插入
-(1) my_Map[“a”] = 1;
-(2) my_Map.insert(map<string, int>::value_type(“b”,2));
-(3) my_Map.insert(pair<string,int>(“c”,3));
-(4) my_Map.insert(make_pair<string,int>(“d”,4));
+```C++
+my_Map[“a”] = 1;
+my_Map.insert(map<string, int>::value_type(“b”,2));
+my_Map.insert(pair<string,int>(“c”,3));
+my_Map.insert(make_pair<string,int>(“d”,4));
+```
 * d.其他
+```C++
 my_Map.size() 返回元素数目
 my_Map.empty() 判断是否为空
 my_Map.clear() 清空所有元素
+```
 
 ### 优缺点
 
